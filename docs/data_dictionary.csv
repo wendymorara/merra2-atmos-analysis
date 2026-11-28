@@ -1,0 +1,14 @@
+Name,LongName,Units,Dims,MatlabSize
+lon,longitude,degrees_east,lon,17
+time,time,minutes since 2026-07-01 00:00:00,time,8
+lat,latitude,degrees_north,lat,21
+lev,vertical level,layer,lev,72
+PS,surface_pressure,Pa,lon x lat x time,17 x 21 x 8
+V,northward_wind,m s-1,lon x lat x lev x time,17 x 21 x 72 x 8
+T,air_temperature,K,lon x lat x lev x time,17 x 21 x 72 x 8
+RH,relative_humidity_after_moist,1,lon x lat x lev x time,17 x 21 x 72 x 8
+OMEGA,vertical_pressure_velocity,Pa s-1,lon x lat x lev x time,17 x 21 x 72 x 8
+PL,mid_level_pressure,Pa,lon x lat x lev x time,17 x 21 x 72 x 8
+U,eastward_wind,m s-1,lon x lat x lev x time,17 x 21 x 72 x 8
+QV,specific_humidity,kg kg-1,lon x lat x lev x time,17 x 21 x 72 x 8
+H,mid_layer_heights,m,lon x lat x lev x time,17 x 21 x 72 x 8

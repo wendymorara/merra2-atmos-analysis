@@ -1,0 +1,20 @@
+# Data (large; re-download with src/download_merra2.m)
+data/raw/
+data/processed/
+*.nc4
+*.part
+*.mat
+
+# Secrets
+*token*.txt
+.netrc
+_netrc
+
+# MATLAB temp files
+*.asv
+*.autosave
+slprj/
+
+# Windows
+Thumbs.db
+desktop.ini
