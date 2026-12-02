@@ -41,7 +41,7 @@ assert(~isempty(iLat) && ~isempty(iLon) && ~isempty(iLev) && ~isempty(iT), ...
     numel(iLat), numel(iLon), numel(iLev), numel(iT));
 
 vars2 = ["PHIS", "elevation"];                     % lon x lat
-vars3 = ["PS", "PS_hPa"];                          % lon x lat x time
+vars3 = ["PS", "PS_hPa", "PW"];                    % lon x lat x time
 skip  = ["lon","lat","lev","timeUTC","timeLocal","units","quality","meta","subset"];
 
 out = ds;
