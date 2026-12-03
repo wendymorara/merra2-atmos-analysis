@@ -1,0 +1,17 @@
+ID,Requirement,Description,ExpectedDecision,ActualDecision,DecisionOK,ReasonOK,Pass,ActualReason
+S01,DR-10,"Calm, cool, low elevation",GO,GO,1,1,1,GO: all factors within limits
+S02,DR-10,"Breezy",CAUTION,CAUTION,1,1,1,CAUTION: wind 10.0 m/s >= 8 m/s
+S03,DR-10,"Strong wind",NO-GO,NO-GO,1,1,1,NO-GO: wind 14.0 m/s > 12 m/s
+S04,DR-10,"Hot Phoenix afternoon",NO-GO,NO-GO,1,1,1,NO-GO: temperature 41.5 C > 40 C
+S05,DR-10,"Warm morning",CAUTION,CAUTION,1,1,1,CAUTION: temperature 37.0 C >= 35 C
+S06,DR-10,"High plateau",CAUTION,CAUTION,1,1,1,CAUTION: density altitude 2600 m >= 2000 m
+S07,DR-10,"Hot day in the mountains",NO-GO,NO-GO,1,1,1,NO-GO: density altitude 3400 m > 3000 m
+S08,DR-10,"Wind exactly at the caution limit",CAUTION,CAUTION,1,1,1,CAUTION: wind 8.0 m/s >= 8 m/s
+S09,DR-10,"Wind exactly at the no-go limit (still caution)",CAUTION,CAUTION,1,1,1,CAUTION: wind 12.0 m/s >= 8 m/s
+S10,DR-12,"Three factors at once - reasons worst first",NO-GO,NO-GO,1,1,1,NO-GO: temperature 41.0 C > 40 C | CAUTION: wind 9.0 m/s >= 8 m/s | CAUTION: density altitude 2500 m >= 2000 m
+S11,DR-11,"Wind sensor missing",NO-GO,NO-GO,1,1,1,NO-GO: wind missing or invalid
+S12,DR-11,"Temperature missing",NO-GO,NO-GO,1,1,1,NO-GO: temperature missing or invalid
+S13,DR-11,"Negative wind speed (sensor error)",NO-GO,NO-GO,1,1,1,NO-GO: wind missing or invalid
+S14,DR-11,"All inputs missing",NO-GO,NO-GO,1,1,1,NO-GO: wind missing or invalid | NO-GO: temperature missing or invalid | NO-GO: density altitude missing or invalid
+S15,DR-11,"Density altitude missing - others fine",NO-GO,NO-GO,1,1,1,NO-GO: density altitude missing or invalid
+S16,DR-10,"Replay of Phoenix Jul 14 5 PM (severe storms ~1 h later) - known limitation: no storm rule",CAUTION,CAUTION,1,1,1,CAUTION: temperature 38.2 C >= 35 C
