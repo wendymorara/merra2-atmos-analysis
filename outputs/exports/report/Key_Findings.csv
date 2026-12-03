@@ -1,0 +1,9 @@
+No,Topic,Finding
+1,Moisture arrival,"Phoenix column moisture (precipitable water) rose from a daily mean of 27.5 mm on Wed Jul 08 to 41.8 mm on Tue Jul 14, climbing from Jul 11, two days before the first rain (Jul 13)."
+2,Regional moisture,"Regional mean precipitable water rose from 21.2 to 30.7 mm; the share of the region above 1 inch went from 27% to 70%."
+3,Deep moistening,"At 7 km above Phoenix, specific humidity rose from 0.4 to 2.3 g/kg and relative humidity from 16% to 70%: the moist layer deepened."
+4,Wind shift,"At 5 km above Phoenix, the wind turned from 358 deg to 114 deg (direction it blows from) and strengthened from 3.9 to 10.0 m/s: southeasterly monsoon flow."
+5,Heat,"Phoenix afternoon highs (lowest model layer) fell from 41.7 C on Wed Jul 08 to 37.0 C on Mon Jul 13; advisor NO-GO (heat) occurred only on: Wed Jul 08, Thu Jul 09, Fri Jul 10, Sat Jul 11."
+6,Advisor limitation,"On Tue Jul 14 (severe storms ~6 PM) the advisor gave 5 GO and 0 NO-GO decisions at Phoenix: it meets its requirements but cannot detect thunderstorm hazards."
+7,Validation,"Precipitable water vs the Phoenix balloon (Jul 8, 5 AM): 30.2 vs 36.0 mm (-5.8 mm), FAIL against a +/-5 mm criterion; see AR-01."
+8,Storm cooling,"Temperature anomalies (z-score) totaled 90, 60% of them on Jul 13-14 and 92% unusually cold: storm-cooled air."

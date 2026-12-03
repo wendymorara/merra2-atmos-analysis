@@ -1,0 +1,4 @@
+Factor,Units,Caution_limit,NoGo_limit,LimitingShare_pct
+Wind,m/s,8,12,7.62356046065259
+Temperature,C,35,40,9.21904990403071
+Density altitude,m,2000,3000,91.686660268714
