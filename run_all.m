@@ -14,17 +14,19 @@ function summary = run_all(options)
 %     4. Tests          run_test_suite (all automated tests + requirement coverage)
 %     5. Figures        make_figures (8 portfolio figures)
 %     6. Report         export_report (Excel workbook + CSVs)
+%     7. Test report    write_test_report -> docs/TEST_REPORT.md
 %
 %   Quality gate: if any test fails, figures and report are NOT regenerated,
 %   so published outputs always come from code that passed its tests.
 %
-%   Options: RunTests, Figures, Report (logical); ProcessedFile and OutDir
+%   Options: RunTests, Figures, Report, TestReport (logical); ProcessedFile and OutDir
 %   (redirect outputs, used by the tests).
 
 arguments
     options.RunTests      (1,1) logical = true
     options.Figures       (1,1) logical = true
     options.Report        (1,1) logical = true
+    options.TestReport    (1,1) logical = true
     options.ProcessedFile (1,1) string  = ""
     options.OutDir        (1,1) string  = ""
     options.Quiet         (1,1) logical = false
@@ -39,13 +41,15 @@ end
 if options.OutDir == ""
     figDir = fullfile(root, 'outputs', 'figures');
     expDir = fullfile(root, 'outputs', 'exports');
+    docFile = fullfile(root, 'docs', 'TEST_REPORT.md');
 else
     figDir = fullfile(options.OutDir, 'figures');
     expDir = fullfile(options.OutDir, 'exports');
+    docFile = fullfile(options.OutDir, 'docs', 'TEST_REPORT.md');
 end
 
-Stage = ["1 Check data"; "2 Import"; "3 Validate"; "4 Tests"; "5 Figures"; "6 Report"];
-Status = repmat("not run", 6, 1);  Seconds = zeros(6, 1);  Detail = strings(6, 1);
+Stage = ["1 Check data"; "2 Import"; "3 Validate"; "4 Tests"; "5 Figures"; "6 Report"; "7 Test report"];
+Status = repmat("not run", 7, 1);  Seconds = zeros(7, 1);  Detail = strings(7, 1);
 say('=== MERRA-2 ANALYSIS PIPELINE ===\n');
 tAll = tic;
 
@@ -131,6 +135,24 @@ else
     Seconds(6) = toc(t0);
 end
 report(6);
+
+%% 7. Test report
+if gateClosed
+    Status(7) = "skipped"; Detail(7) = "quality gate: tests failed";
+elseif ~options.TestReport
+    Status(7) = "skipped"; Detail(7) = "TestReport = false";
+else
+    t0 = tic;
+    try
+        tr = write_test_report('ds', ds, 'OutFile', docFile);
+        Status(7) = "ok";
+        Detail(7) = sprintf("%d/%d tests, %d/%d SIL -> %s", tr.nPass, tr.nTests, tr.silPassed, tr.silTotal, docFile);
+    catch me
+        Status(7) = "FAILED"; Detail(7) = string(me.message);
+    end
+    Seconds(7) = toc(t0);
+end
+report(7);
 
 s = finish();
 if nargout > 0, summary = s; end          % no "ans = struct" printout when called as plain run_all

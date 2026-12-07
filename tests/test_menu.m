@@ -86,10 +86,10 @@ classdef test_menu < matlab.unittest.TestCase
         function pipelineRunsEndToEnd(tc)
             % Tests stage skipped here (it would run this suite from inside itself).
             out = fullfile(tc.outDir, "pipeline");
-            s = run_all('RunTests', false, 'Figures', false, 'Report', true, ...
+            s = run_all('RunTests', false, 'Figures', false, 'Report', true, 'TestReport', false, ...
                         'ProcessedFile', fullfile(out, "ds.mat"), 'OutDir', out, 'Quiet', true);
             tc.verifyTrue(s.ok);
-            tc.verifyEqual(s.stages.Status', ["ok", "ok", "ok", "skipped", "skipped", "ok"]);
+            tc.verifyEqual(s.stages.Status', ["ok", "ok", "ok", "skipped", "skipped", "ok", "skipped"]);
             tc.verifyTrue(isfile(fullfile(out, "ds.mat")));
             tc.verifyTrue(isfile(fullfile(out, "exports", "NASA_MERRA2_Analysis_Report.xlsx")));
         end
