@@ -34,6 +34,17 @@ I wanted to work with a large, multidimensional scientific dataset (millions of 
 
 I also wanted to explore how scientific data can support operational decisions, an interest that connects to my minor in Human Systems Engineering. That led to the drone go/no-go advisor and to its most important lesson: a system can meet every requirement and still miss the hazard that matters.
 
+**Technical Skills**
+1. Data Analysis
+2. Systems Engineering
+3. Requirements Tracking
+4. Test Plan Development
+5. Verification and Validation Testing
+6. Automation (MATLAB)
+7. Data Visualization and Reporting
+8. Workflow Documentation
+9. Version Control (Git/GitHub)
+
 | ID | Requirement |
 |---|---|
 | DR-01 | Import MERRA-2 NetCDF files and display their metadata |
